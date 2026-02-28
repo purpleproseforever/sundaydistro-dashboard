@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SundayDistro — Church Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg:      #080B10;
+  --surface: #0E1218;
+  --surface2:#141920;
+  --surface3:#1C2330;
+  --border:  rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.10);
+  --gold:    #C8923A;
+  --gold2:   #E8B86D;
+  --gold-dim: rgba(200,146,58,0.12);
+  --white:   #F0EDE8;
+  --muted:   #5A6175;
+  --muted2:  #8892A4;
+  --green:   #22C55E;
+  --green-dim:rgba(34,197,94,0.12);
+  --red:     #EF4444;
+  --red-dim: rgba(239,68,68,0.12);
+  --blue:    #60A5FA;
+  --blue-dim:rgba(96,165,250,0.12);
+  --amber:   #F59E0B;
+  --amber-dim:rgba(245,158,11,0.12);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── LOGIN SCREEN ── */
+#login-screen {
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  flex-direction:column;
+  gap:0;
+}
+
+.login-bg {
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(200,146,58,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(200,146,58,0.04) 0%, transparent 60%);
+}
+
+.login-box {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:420px;
+  padding:0 24px;
+}
+
+.login-logo {
+  text-align:center;
+  margin-bottom:48px;
+}
+.login-logo-mark {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+}
+.login-logo-icon {
+  width:40px;height:40px;
+  background:var(--gold);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.login-logo-name {
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-weight:700;
+  color:var(--white);
+  letter-spacing:-0.3px;
+}
+.login-logo-name sup {
+  font-size:12px;
+  font-weight:400;
+  font-family:'DM Sans',sans-serif;
+  vertical-align:super;
+  color:var(--gold);
+}
+.login-tagline {
+  font-size:13px;
+  color:var(--muted2);
+  text-align:center;
+  letter-spacing:0.3px;
+}
+
+.login-form {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:8px;
+  padding:36px;
+}
+
+.login-form h2 {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--white);
+  margin-bottom:6px;
+}
+.login-form p {
+  font-size:13px;
+  color:var(--muted2);
+  margin-bottom:28px;
+}
+
+.form-group {
+  margin-bottom:18px;
+}
+.form-label {
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted2);
+  margin-bottom:8px;
+}
+.form-input {
+  width:100%;
+  background:var(--surface2);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  padding:12px 16px;
+  font-size:14px;
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  transition:border-color 0.2s;
+  outline:none;
+}
+.form-input:focus {border-color:var(--gold);}
+
+.role-select {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin-bottom:24px;
+}
+.role-btn {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:10px 8px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-family:'DM Sans',sans-serif;
+}
+.role-btn:hover{border-color:var(--gold);}
+.role-btn.active{border-color:var(--gold);background:var(--gold-dim);}
+.role-btn-icon{font-size:18px;display:block;margin-bottom:4px;}
+.role-btn-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted2);}
+.role-btn.active .role-btn-label{color:var(--gold);}
+
+.btn-login {
+  width:100%;
+  background:var(--gold);
+  color:var(--bg);
+  border:none;
+  border-radius:4px;
+  padding:14px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;
+}
+.btn-login:hover{background:var(--gold2);}
+
+/* ── MAIN APP ── */
+#app {display:none; min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar {
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:220px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+}
+
+.sidebar-logo {
+  padding:24px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.sidebar-logo-icon {
+  width:32px;height:32px;
+  background:var(--gold);
+  border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.sidebar-logo-text {
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:700;
+  color:var(--white);
+}
+.sidebar-logo-text sup{font-size:9px;font-family:'DM Sans',sans-serif;color:var(--gold);font-weight:400;}
+
+.sidebar-church {
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+}
+.sidebar-church-name {
+  font-size:12px;
+  font-weight:600;
+  color:var(--white);
+  margin-bottom:2px;
+}
+.sidebar-church-role {
+  font-size:10px;
+  color:var(--muted2);
+  letter-spacing:0.5px;
+}
+
+.sidebar-nav {
+  flex:1;
+  padding:12px 0;
+  overflow-y:auto;
+}
+
+.nav-section-label {
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:12px 20px 6px;
+}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 20px;
+  cursor:pointer;
+  transition:all 0.15s;
+  border-left:2px solid transparent;
+  text-decoration:none;
+}
+.nav-item:hover{background:rgba(255,255,255,0.03);}
+.nav-item.active{background:var(--gold-dim);border-left-color:var(--gold);}
+.nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
+.nav-label{font-size:13px;color:var(--muted2);font-weight:500;}
+.nav-item.active .nav-label{color:var(--gold);}
+.nav-badge {
+  margin-left:auto;
+  background:var(--gold);
+  color:var(--bg);
+  font-size:9px;
+  font-weight:700;
+  padding:2px 6px;
+  border-radius:10px;
+  min-width:18px;
+  text-align:center;
+}
+
+.sidebar-footer {
+  padding:16px 20px;
+  border-top:1px solid var(--border);
+}
+.sidebar-user {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.sidebar-avatar {
+  width:32px;height:32px;
+  border-radius:50%;
+  background:var(--gold-dim);
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  flex-shrink:0;
+}
+.sidebar-user-name{font-size:12px;font-weight:600;color:var(--white);}
+.sidebar-user-email{font-size:10px;color:var(--muted2);}
+.logout-btn{
+  margin-left:auto;
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:14px;
+  padding:4px;
+  transition:color 0.2s;
+}
+.logout-btn:hover{color:var(--red);}
+
+/* MAIN CONTENT */
+.main {
+  margin-left:220px;
+  min-height:100vh;
+  background:var(--bg);
+}
+
+.topbar {
+  position:sticky;
+  top:0;
+  background:rgba(8,11,16,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:16px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:50;
+}
+.topbar-title {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:700;
+  color:var(--white);
+}
+.topbar-subtitle {font-size:12px;color:var(--muted2);margin-top:1px;}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.topbar-notif {
+  position:relative;
+  width:36px;height:36px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  font-size:16px;
+  transition:border-color 0.2s;
+}
+.topbar-notif:hover{border-color:var(--gold);}
+.notif-dot {
+  position:absolute;
+  top:6px;right:6px;
+  width:7px;height:7px;
+  background:var(--gold);
+  border-radius:50%;
+  border:1px solid var(--bg);
+}
+.topbar-approve-btn {
+  background:var(--gold);
+  color:var(--bg);
+  border:none;
+  border-radius:4px;
+  padding:8px 18px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.topbar-approve-btn:hover{background:var(--gold2);}
+
+/* PAGES */
+.page{display:none;padding:32px;}
+.page.active{display:block;}
+
+/* STAT CARDS */
+.stats-row {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:32px;
+}
+.stat-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:22px 24px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.2s;
+}
+.stat-card:hover{border-color:var(--border2);}
+.stat-card::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:var(--gold);
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.stat-card:hover::before{opacity:1;}
+.stat-label {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted2);
+  margin-bottom:10px;
+}
+.stat-value {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  font-weight:700;
+  color:var(--white);
+  line-height:1;
+  margin-bottom:6px;
+}
+.stat-value span{color:var(--gold);}
+.stat-change {
+  font-size:11px;
+  color:var(--green);
+  display:flex;align-items:center;gap:4px;
+}
+.stat-change.neutral{color:var(--muted2);}
+.stat-icon {
+  position:absolute;
+  top:20px;right:20px;
+  font-size:22px;
+  opacity:0.15;
+}
+
+/* SECTION HEADERS */
+.section-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  font-weight:700;
+  color:var(--white);
+}
+.section-label-sm {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted2);
+  margin-bottom:4px;
+}
+.section-action {
+  font-size:12px;
+  color:var(--gold);
+  cursor:pointer;
+  font-weight:500;
+  background:none;
+  border:none;
+  font-family:'DM Sans',sans-serif;
+  transition:color 0.2s;
+}
+.section-action:hover{color:var(--gold2);}
+
+/* APPROVAL QUEUE — MAIN FEATURE */
+.approval-queue {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  margin-bottom:32px;
+}
+.approval-queue-header {
+  padding:18px 24px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--surface2);
+}
+.approval-queue-title {
+  font-size:13px;
+  font-weight:600;
+  color:var(--white);
+  display:flex;align-items:center;gap:8px;
+}
+.queue-count {
+  background:var(--gold);
+  color:var(--bg);
+  font-size:10px;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:10px;
+}
+.approve-all-btn {
+  background:var(--green-dim);
+  border:1px solid var(--green);
+  color:var(--green);
+  border-radius:4px;
+  padding:7px 16px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;
+}
+.approve-all-btn:hover{background:var(--green);color:var(--bg);}
+
+.clip-row {
+  border-bottom:1px solid var(--border);
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:48px 1fr 120px 180px 140px;
+  gap:20px;
+  align-items:center;
+  transition:background 0.15s;
+}
+.clip-row:last-child{border-bottom:none;}
+.clip-row:hover{background:rgba(255,255,255,0.015);}
+.clip-row.approved{opacity:0.5;}
+
+.clip-num {
+  width:40px;height:40px;
+  background:var(--surface3);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.clip-info {}
+.clip-title {
+  font-size:13px;
+  font-weight:600;
+  color:var(--white);
+  margin-bottom:3px;
+  line-height:1.3;
+}
+.clip-meta {
+  font-size:11px;
+  color:var(--muted2);
+  display:flex;align-items:center;gap:8px;
+}
+.clip-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--muted);}
+
+.emotion-tag {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:20px;
+  text-align:center;
+}
+.e-contradictory{background:rgba(139,92,246,0.15);color:#A78BFA;}
+.e-urgent{background:var(--red-dim);color:#FCA5A5;}
+.e-heavy{background:rgba(100,116,139,0.2);color:#94A3B8;}
+.e-triumph{background:var(--green-dim);color:var(--green);}
+.e-hope{background:var(--gold-dim);color:var(--gold);}
+.e-quiet{background:var(--blue-dim);color:var(--blue);}
+.e-community{background:rgba(20,184,166,0.12);color:#2DD4BF;}
+
+.clip-platforms {
+  display:flex;gap:4px;flex-wrap:wrap;
+}
+.platform-pip {
+  width:22px;height:22px;
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;
+  background:var(--surface3);
+  border:1px solid var(--border);
+  cursor:default;
+  title:attr(data-platform);
+}
+
+.clip-actions {
+  display:flex;gap:8px;
+  align-items:center;
+}
+.btn-approve {
+  background:var(--green-dim);
+  border:1px solid var(--green);
+  color:var(--green);
+  border-radius:4px;
+  padding:7px 14px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;
+  white-space:nowrap;
+}
+.btn-approve:hover{background:var(--green);color:var(--bg);}
+.btn-approve.approved-state{background:var(--green);color:var(--bg);cursor:default;}
+
+.btn-flag {
+  background:var(--surface3);
+  border:1px solid var(--border2);
+  color:var(--muted2);
+  border-radius:4px;
+  padding:7px 10px;
+  font-size:12px;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-flag:hover{border-color:var(--amber);color:var(--amber);}
+
+/* SERMON CARD */
+.sermon-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:24px;
+  margin-bottom:16px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:20px;
+  align-items:start;
+  transition:border-color 0.2s;
+  cursor:pointer;
+}
+.sermon-card:hover{border-color:var(--border2);}
+.sermon-card.active-sermon{border-color:var(--gold);background:var(--gold-dim);}
+.sermon-date{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted2);margin-bottom:6px;}
+.sermon-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:4px;line-height:1.2;}
+.sermon-pastor{font-size:12px;color:var(--muted2);}
+.sermon-progress {margin-top:16px;}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted2);margin-bottom:6px;}
+.progress-bar{height:3px;background:var(--surface3);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width 0.5s ease;}
+.sermon-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.sermon-tag{font-size:10px;font-weight:600;letter-spacing:0.5px;padding:3px 9px;border-radius:20px;background:var(--surface3);color:var(--muted2);}
+.sermon-status {
+  text-align:right;
+}
+.status-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.s-pending{background:var(--amber-dim);color:var(--amber);}
+.s-review{background:var(--gold-dim);color:var(--gold);}
+.s-delivered{background:var(--green-dim);color:var(--green);}
+.status-dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+.sermon-clip-count{font-size:22px;font-weight:700;font-family:'Playfair Display',serif;color:var(--white);margin-top:8px;}
+.sermon-clip-label{font-size:10px;color:var(--muted2);}
+
+/* CONTENT GRID */
+.content-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:32px;
+}
+.content-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  transition:border-color 0.2s, transform 0.2s;
+  cursor:pointer;
+}
+.content-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.content-card-thumb {
+  aspect-ratio:9/5;
+  background:var(--surface3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;
+  position:relative;
+  overflow:hidden;
+}
+.content-card-thumb::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(14,18,24,0.8) 0%, transparent 60%);
+}
+.thumb-gradient-1{background:linear-gradient(135deg,#1a1f2e 0%,#2d1f3d 50%,#1a1f2e 100%);}
+.thumb-gradient-2{background:linear-gradient(135deg,#0d1a0d 0%,#1a2d1a 50%,#0d1a0d 100%);}
+.thumb-gradient-3{background:linear-gradient(135deg,#1a1a0d 0%,#2d2a1a 50%,#1a1a0d 100%);}
+.thumb-gradient-4{background:linear-gradient(135deg,#0d1520 0%,#1a2535 50%,#0d1520 100%);}
+.thumb-gradient-5{background:linear-gradient(135deg,#200d1a 0%,#351a2d 50%,#200d1a 100%);}
+.thumb-gradient-6{background:linear-gradient(135deg,#1a0d0d 0%,#2d1a1a 50%,#1a0d0d 100%);}
+.thumb-label {
+  position:absolute;
+  bottom:10px;left:12px;
+  z-index:2;
+  font-size:10px;
+  font-weight:700;
+  color:var(--white);
+  letter-spacing:0.5px;
+}
+.thumb-duration {
+  position:absolute;
+  bottom:10px;right:12px;
+  z-index:2;
+  font-size:10px;
+  color:rgba(255,255,255,0.6);
+}
+.content-card-body{padding:14px 16px;}
+.content-card-title{font-size:12px;font-weight:600;color:var(--white);margin-bottom:4px;line-height:1.4;}
+.content-card-meta{font-size:10px;color:var(--muted2);}
+
+/* ANALYTICS */
+.analytics-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-bottom:32px;
+}
+.analytics-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:24px;
+}
+.analytics-card h3 {
+  font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted2);margin-bottom:20px;
+}
+.platform-row {
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.platform-row:last-child{margin-bottom:0;}
+.platform-name{font-size:13px;color:var(--white);font-weight:500;min-width:100px;}
+.platform-bar-wrap{flex:1;height:4px;background:var(--surface3);border-radius:2px;overflow:hidden;}
+.platform-bar{height:100%;border-radius:2px;transition:width 1s ease;}
+.platform-value{font-size:12px;color:var(--muted2);min-width:40px;text-align:right;}
+
+.top-clip-row {
+  display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);
+}
+.top-clip-row:last-child{border-bottom:none;padding-bottom:0;}
+.top-clip-rank{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);opacity:0.5;min-width:28px;}
+.top-clip-info{flex:1;}
+.top-clip-title{font-size:12px;font-weight:600;color:var(--white);margin-bottom:2px;}
+.top-clip-stat{font-size:11px;color:var(--muted2);}
+.top-clip-views{font-size:13px;font-weight:700;color:var(--green);}
+
+/* CALENDAR */
+.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+  margin-bottom:24px;
+}
+.cal-day-header{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px;}
+.cal-day {
+  aspect-ratio:1;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  color:var(--muted2);
+  cursor:pointer;
+  transition:all 0.15s;
+  position:relative;
+}
+.cal-day:hover{border-color:var(--border2);color:var(--white);}
+.cal-day.has-content{color:var(--white);}
+.cal-day.today{border-color:var(--gold);color:var(--gold);}
+.cal-day.empty{opacity:0.2;cursor:default;}
+.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:2px;}
+
+/* SETTINGS */
+.settings-section{margin-bottom:32px;}
+.settings-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border);}
+.settings-row:last-child{border-bottom:none;}
+.settings-row-left{}
+.settings-row-title{font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px;}
+.settings-row-desc{font-size:11px;color:var(--muted2);}
+.toggle {
+  width:44px;height:24px;
+  background:var(--surface3);
+  border-radius:12px;
+  cursor:pointer;
+  position:relative;
+  transition:background 0.2s;
+  flex-shrink:0;
+  border:1px solid var(--border2);
+}
+.toggle.on{background:var(--gold);}
+.toggle::after{
+  content:'';
+  position:absolute;
+  width:18px;height:18px;
+  background:var(--white);
+  border-radius:50%;
+  top:2px;left:2px;
+  transition:left 0.2s;
+}
+.toggle.on::after{left:22px;}
+
+/* MODAL */
+.modal-overlay {
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(4px);
+  z-index:500;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal-overlay.open{display:flex;}
+.modal {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:8px;
+  width:90%;
+  max-width:600px;
+  max-height:80vh;
+  overflow-y:auto;
+}
+.modal-header{
+  padding:24px 28px;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.modal-close{background:none;border:none;color:var(--muted2);font-size:20px;cursor:pointer;transition:color 0.2s;padding:4px;}
+.modal-close:hover{color:var(--white);}
+.modal-body{padding:28px;}
+
+.flag-textarea{
+  width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:4px;
+  padding:12px 16px;font-size:13px;color:var(--white);font-family:'DM Sans',sans-serif;
+  resize:vertical;min-height:100px;outline:none;transition:border-color 0.2s;
+}
+.flag-textarea:focus{border-color:var(--gold);}
+.modal-footer{padding:0 28px 28px;display:flex;gap:10px;justify-content:flex-end;}
+.btn-cancel{background:var(--surface3);border:1px solid var(--border2);color:var(--muted2);border-radius:4px;padding:10px 20px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-submit{background:var(--amber);border:none;color:var(--bg);border-radius:4px;padding:10px 20px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;}
+
+/* TOAST */
+.toast {
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:6px;
+  padding:14px 20px;
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:500;
+  z-index:9999;
+  transform:translateY(80px);
+  opacity:0;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-icon{font-size:18px;}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.page.active .stat-card{animation:fadeIn 0.4s ease both;}
+.page.active .stat-card:nth-child(2){animation-delay:0.05s;}
+.page.active .stat-card:nth-child(3){animation-delay:0.1s;}
+.page.active .stat-card:nth-child(4){animation-delay:0.15s;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:2px;}
+
+/* TWO COL LAYOUT */
+.two-col{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN SCREEN ══════════ -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-mark">
+        <div class="login-logo-icon">⛪</div>
+        <div class="login-logo-name">SundayDistro<sup>®</sup></div>
+      </div>
+      <div class="login-tagline">Church Content Infrastructure</div>
+    </div>
+
+    <div class="login-form">
+      <h2>Welcome back</h2>
+      <p>Sign in to your church dashboard</p>
+
+      <div class="form-group">
+        <label class="form-label">Church Email</label>
+        <input class="form-input" type="email" placeholder="pastor@onechurch.com" value="filmore@onechurchseattle.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="••••••••" value="••••••••">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Sign in as</label>
+        <div class="role-select">
+          <div class="role-btn active" onclick="selectRole(this,'Pastor')">
+            <span class="role-btn-icon">🎤</span>
+            <span class="role-btn-label">Pastor</span>
+          </div>
+          <div class="role-btn" onclick="selectRole(this,'Comms')">
+            <span class="role-btn-icon">📱</span>
+            <span class="role-btn-label">Comms</span>
+          </div>
+          <div class="role-btn" onclick="selectRole(this,'Admin')">
+            <span class="role-btn-icon">⚙️</span>
+            <span class="role-btn-label">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-login" onclick="doLogin()">Sign In →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN APP ══════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">⛪</div>
+      <div class="sidebar-logo-text">SundayDistro<sup>®</sup></div>
+    </div>
+    <div class="sidebar-church">
+      <div class="sidebar-church-name">OneChurch Seattle</div>
+      <div class="sidebar-church-role" id="sidebar-role-label">Pastor · Filmore Bouldes</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item active" onclick="showPage('dashboard',this)">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showPage('approvals',this)">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">Approvals</span>
+        <span class="nav-badge" id="approval-badge">3</span>
+      </div>
+      <div class="nav-item" onclick="showPage('content',this)">
+        <span class="nav-icon">🎬</span>
+        <span class="nav-label">Content</span>
+      </div>
+      <div class="nav-item" onclick="showPage('sermons',this)">
+        <span class="nav-icon">📂</span>
+        <span class="nav-label">Sermons</span>
+      </div>
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item" onclick="showPage('analytics',this)">
+        <span class="nav-icon">📈</span>
+        <span class="nav-label">Analytics</span>
+      </div>
+      <div class="nav-item" onclick="showPage('calendar',this)">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Calendar</span>
+      </div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" onclick="showPage('settings',this)">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">🎤</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-user-name">Pastor Filmore</div>
+          <div class="sidebar-user-email">OneChurch Seattle</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Sign out">↩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-subtitle">Week of Feb 23, 2026 · Love Life Series</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-notif">🔔<div class="notif-dot"></div></div>
+        <button class="topbar-approve-btn" onclick="showPage('approvals', document.querySelector('.nav-item:nth-child(2)'))">
+          ✅ Review Clips <span id="topbar-count">(3)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD PAGE ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">🎬</div>
+          <div class="stat-label">Clips This Sermon</div>
+          <div class="stat-value">12</div>
+          <div class="stat-change">↑ Ready for review</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-label">Total Pieces</div>
+          <div class="stat-value">24<span>7</span></div>
+          <div class="stat-change">↑ This month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌐</div>
+          <div class="stat-label">Platforms Active</div>
+          <div class="stat-value">7</div>
+          <div class="stat-change neutral">All connected</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-label">Awaiting Approval</div>
+          <div class="stat-value" id="dash-pending">3</div>
+          <div class="stat-change" style="color:var(--amber)">↗ Needs your attention</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-header">
+            <div>
+              <div class="section-label-sm">Current Sermon</div>
+              <div class="section-title">Love Life | Thinking Differently About Sex</div>
+            </div>
+            <button class="section-action" onclick="showPage('approvals', document.querySelectorAll('.nav-item')[1])">Review clips →</button>
+          </div>
+
+          <div class="approval-queue">
+            <div class="approval-queue-header">
+              <div class="approval-queue-title">
+                Clips Awaiting Approval <span class="queue-count" id="queue-count">3</span>
+              </div>
+              <button class="approve-all-btn" onclick="approveAll()">Approve All</button>
+            </div>
+
+            <div id="clip-list">
+              <!-- Clips injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div>
+          <div class="section-header" style="margin-bottom:12px;">
+            <div class="section-title" style="font-size:15px;">Recent Sermons</div>
+          </div>
+
+          <div class="sermon-card active-sermon">
+            <div>
+              <div class="sermon-date">Feb 23, 2026</div>
+              <div class="sermon-title" style="font-size:15px;">Love Life | Thinking Differently About Sex</div>
+              <div class="sermon-pastor">Pastor Filmore Bouldes</div>
+              <div class="sermon-progress">
+                <div class="progress-label"><span>Clips approved</span><span>9 / 12</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+              </div>
+            </div>
+            <div class="sermon-status">
+              <div class="status-pill s-review"><div class="status-dot"></div>In Review</div>
+              <div class="sermon-clip-count">12</div>
+              <div class="sermon-clip-label">clips</div>
+            </div>
+          </div>
+
+          <div class="sermon-card">
+            <div>
+              <div class="sermon-date">Feb 16, 2026</div>
+              <div class="sermon-title" style="font-size:15px;">Love Life | God's Design for Relationships</div>
+              <div class="sermon-pastor">Pastor Filmore Bouldes</div>
+              <div class="sermon-progress">
+                <div class="progress-label"><span>Delivered</span><span>12 / 12</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+              </div>
+            </div>
+            <div class="sermon-status">
+              <div class="status-pill s-delivered"><div class="status-dot"></div>Delivered</div>
+              <div class="sermon-clip-count">12</div>
+              <div class="sermon-clip-label">clips</div>
+            </div>
+          </div>
+
+          <div class="sermon-card">
+            <div>
+              <div class="sermon-date">Feb 9, 2026</div>
+              <div class="sermon-title" style="font-size:15px;">Love Life | Why Love at All?</div>
+              <div class="sermon-pastor">Pastor Filmore Bouldes</div>
+              <div class="sermon-progress">
+                <div class="progress-label"><span>Delivered</span><span>12 / 12</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+              </div>
+            </div>
+            <div class="sermon-status">
+              <div class="status-pill s-delivered"><div class="status-dot"></div>Delivered</div>
+              <div class="sermon-clip-count">12</div>
+              <div class="sermon-clip-label">clips</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── APPROVALS PAGE ── -->
+    <div class="page" id="page-approvals">
+      <div class="section-header">
+        <div>
+          <div class="section-label-sm">Feb 23, 2026 · Love Life Series</div>
+          <div class="section-title">Clip Approvals — 12 Clips Ready</div>
+        </div>
+        <button class="approve-all-btn" onclick="approveAll()">✅ Approve All Remaining</button>
+      </div>
+      <div class="approval-queue">
+        <div class="approval-queue-header">
+          <div class="approval-queue-title">
+            All Clips <span class="queue-count" id="queue-count-2">12</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);">Review each clip before it goes to your content folder</div>
+        </div>
+        <div id="clip-list-full"><!-- injected --></div>
+      </div>
+    </div>
+
+    <!-- ── CONTENT PAGE ── -->
+    <div class="page" id="page-content">
+      <div class="section-header">
+        <div class="section-title">Content Library</div>
+        <button class="section-action">Filter by sermon ↓</button>
+      </div>
+      <div class="content-grid" id="content-grid"><!-- injected --></div>
+    </div>
+
+    <!-- ── SERMONS PAGE ── -->
+    <div class="page" id="page-sermons">
+      <div class="section-header">
+        <div class="section-title">All Sermons</div>
+      </div>
+      <div id="sermons-list"><!-- injected --></div>
+    </div>
+
+    <!-- ── ANALYTICS PAGE ── -->
+    <div class="page" id="page-analytics">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Views</div>
+          <div class="stat-value">48<span>k</span></div>
+          <div class="stat-change">↑ 23% this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Shares</div>
+          <div class="stat-value">1<span>.</span>2k</div>
+          <div class="stat-change">↑ 41% this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Comments</div>
+          <div class="stat-value">347</div>
+          <div class="stat-change">↑ 18% this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New Followers</div>
+          <div class="stat-value">+<span>892</span></div>
+          <div class="stat-change">↑ Across all platforms</div>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h3>Performance by Platform</h3>
+          <div class="platform-row">
+            <div class="platform-name">TikTok</div>
+            <div class="platform-bar-wrap"><div class="platform-bar" style="width:88%;background:var(--gold);"></div></div>
+            <div class="platform-value">21.4k</div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-name">Instagram</div>
+            <div class="platform-bar-wrap"><div class="platform-bar" style="width:65%;background:#E1306C;"></div></div>
+            <div class="platform-value">14.2k</div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-name">YouTube</div>
+            <div class="platform-bar-wrap"><div class="platform-bar" style="width:45%;background:#FF0000;"></div></div>
+            <div class="platform-value">7.8k</div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-name">Facebook</div>
+            <div class="platform-bar-wrap"><div class="platform-bar" style="width:28%;background:#1877F2;"></div></div>
+            <div class="platform-value">3.2k</div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-name">X / Twitter</div>
+            <div class="platform-bar-wrap"><div class="platform-bar" style="width:14%;background:#888;"></div></div>
+            <div class="platform-value">1.4k</div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <h3>Top Performing Clips</h3>
+          <div class="top-clip-row">
+            <div class="top-clip-rank">1</div>
+            <div class="top-clip-info">
+              <div class="top-clip-title">"No damaged goods in the kingdom of God"</div>
+              <div class="top-clip-stat">TikTok · 42 sec · 847 shares</div>
+            </div>
+            <div class="top-clip-views">18.4k</div>
+          </div>
+          <div class="top-clip-row">
+            <div class="top-clip-rank">2</div>
+            <div class="top-clip-info">
+              <div class="top-clip-title">"What the church avoids, the enemy invades"</div>
+              <div class="top-clip-stat">Instagram · 15 sec · 412 shares</div>
+            </div>
+            <div class="top-clip-views">9.2k</div>
+          </div>
+          <div class="top-clip-row">
+            <div class="top-clip-rank">3</div>
+            <div class="top-clip-info">
+              <div class="top-clip-title">"God is pro-sex. In the right context."</div>
+              <div class="top-clip-stat">TikTok · 30 sec · 298 shares</div>
+            </div>
+            <div class="top-clip-views">7.1k</div>
+          </div>
+          <div class="top-clip-row">
+            <div class="top-clip-rank">4</div>
+            <div class="top-clip-info">
+              <div class="top-clip-title">"Salvation is not fire insurance"</div>
+              <div class="top-clip-stat">YouTube · 30 sec · 201 shares</div>
+            </div>
+            <div class="top-clip-views">4.8k</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CALENDAR PAGE ── -->
+    <div class="page" id="page-calendar">
+      <div class="section-header">
+        <div class="section-title">Content Calendar — February 2026</div>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"><!-- injected --></div>
+    </div>
+
+    <!-- ── SETTINGS PAGE ── -->
+    <div class="page" id="page-settings">
+      <div class="section-title" style="margin-bottom:24px;">Church Settings</div>
+      <div class="settings-section">
+        <div class="section-label-sm" style="margin-bottom:12px;">Notifications</div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Email when clips are ready</div>
+              <div class="settings-row-desc">Get notified when your weekly content package is ready for review</div>
+            </div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Weekly performance report</div>
+              <div class="settings-row-desc">Summary of views, shares, and top clips every Monday</div>
+            </div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Second round alerts</div>
+              <div class="settings-row-desc">Notify when community engagement triggers additional clips</div>
+            </div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="section-label-sm" style="margin-bottom:12px;">Brand</div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Church Name</div>
+              <div class="settings-row-desc">OneChurch Seattle</div>
+            </div>
+            <button class="section-action">Edit</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Brand Colors</div>
+              <div class="settings-row-desc">Primary: #1A3A5C · Accent: #C8923A</div>
+            </div>
+            <button class="section-action">Edit</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Subtitle Style</div>
+              <div class="settings-row-desc">White Bold · Centered · Black stroke</div>
+            </div>
+            <button class="section-action">Edit</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="section-label-sm" style="margin-bottom:12px;">Plan</div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Current Plan</div>
+              <div class="settings-row-desc">Growth · $1,997/month · Renews March 1</div>
+            </div>
+            <button class="section-action">Manage</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-title">Clips this month</div>
+              <div class="settings-row-desc">48 of 48 included</div>
+            </div>
+            <div style="font-size:13px;color:var(--green);font-weight:600;">On track</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- FLAG MODAL -->
+<div class="modal-overlay" id="flag-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Flag a Clip for Revision</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--muted2);margin-bottom:16px;" id="flag-clip-name">Clip #1</p>
+      <label class="form-label">What needs to change?</label>
+      <textarea class="flag-textarea" placeholder="e.g. The clip starts too early — cut the first 5 seconds. Or: This quote is taken out of context, please remove it."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitFlag()">Send Revision Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✅</span>
+  <span id="toast-msg">Clip approved</span>
+</div>
+
+<script>
+// ── DATA ──
+const clips = [
+  {num:1, title:'"PhDs in other people\'s sins, but GEDs in our own."', time:'1:20',len:'15 sec',emotion:'contradictory',platforms:['TK','IG','YT','FB','X']},
+  {num:2, title:'"What the church avoids, the enemy invades."', time:'4:38',len:'15 sec',emotion:'urgent',platforms:['TK','IG','YT','FB']},
+  {num:3, title:'"The Bible doesn\'t have a negative view about sex. It has a negative view about sin."', time:'6:32',len:'30 sec',emotion:'contradictory',platforms:['TK','IG','YT','FB','X']},
+  {num:4, title:'"God is pro-sex and pro-pleasure — but pro-sex in the proper context."', time:'10:45',len:'30 sec',emotion:'contradictory',platforms:['TK','IG','YT','FB']},
+  {num:5, title:'"Sex outside of marriage is a life-uniting act without a life-uniting commitment. You\'re lying with your body."', time:'11:10',len:'30 sec',emotion:'heavy',platforms:['TK','IG','FB']},
+  {num:6, title:'"The safest response to sexual temptation isn\'t resistance — it\'s distance."', time:'14:12',len:'15 sec',emotion:'urgent',platforms:['TK','IG','YT','X']},
+  {num:7, title:'"Sex is not just a joining of bodies. It\'s a joining of beings."', time:'17:29',len:'30 sec',emotion:'heavy',platforms:['TK','IG','YT','FB']},
+  {num:8, title:'"My yes to Caitlyn informs every other no. Your yes to Jesus informs your no to sexual sin."', time:'20:43',len:'30 sec',emotion:'triumph',platforms:['TK','IG','YT','FB','X']},
+  {num:9, title:'"Salvation is not just fire insurance. It\'s a transfer of ownership."', time:'22:19',len:'30 sec',emotion:'contradictory',platforms:['TK','IG','YT','X']},
+  {num:10, title:'"Religion says I messed up, I can\'t tell my dad. The gospel says — I\'ve got to run to my dad."', time:'25:47',len:'30 sec',emotion:'hope',platforms:['TK','IG','YT','FB']},
+  {num:11, title:'"In the kingdom of God there are no damaged goods. There\'s only one who was damaged — on the cross."', time:'36:31',len:'1 min',emotion:'hope',platforms:['TK','IG','YT','FB','X']},
+  {num:12, title:'"Neither do I condemn you. Go and sin no more." — Jesus. Eye to eye. In your shame.', time:'38:32',len:'1–3 min',emotion:'quiet',platforms:['TK','IG','YT','FB']},
+];
+
+const platformEmoji = {TK:'📱',IG:'📷',YT:'▶️',FB:'👥',X:'✖️'};
+const platformName = {TK:'TikTok',IG:'Instagram',YT:'YouTube',FB:'Facebook',X:'X/Twitter'};
+
+// approval state — first 9 pre-approved, last 3 pending
+const approved = new Set([1,2,3,4,5,6,7,8,9]);
+let pendingCount = 3;
+
+// ── ROLE ──
+let currentRole = 'Pastor';
+function selectRole(el, role) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentRole = role;
+}
+
+// ── LOGIN ──
+function doLogin() {
+  document.getElementById('login-screen').style.opacity = '0';
+  document.getElementById('login-screen').style.transition = 'opacity 0.4s';
+  setTimeout(() => {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    const roleIcons = {Pastor:'🎤',Comms:'📱',Admin:'⚙️'};
+    const roleNames = {Pastor:'Pastor Filmore',Comms:'Comms Team',Admin:'Admin'};
+    document.getElementById('sidebar-role-label').textContent = currentRole + ' · OneChurch Seattle';
+    document.getElementById('sidebar-user-name').textContent = roleNames[currentRole];
+    document.querySelector('.sidebar-avatar').textContent = roleIcons[currentRole];
+    buildClipList('clip-list', true);
+    buildClipList('clip-list-full', false);
+    buildContentGrid();
+    buildSermonsList();
+    buildCalendar();
+  }, 400);
+}
+
+function doLogout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.opacity = '1';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+// ── PAGE NAV ──
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(navEl) navEl.classList.add('active');
+  const titles = {dashboard:'Dashboard',approvals:'Clip Approvals',content:'Content Library',sermons:'All Sermons',analytics:'Analytics',calendar:'Content Calendar',settings:'Settings'};
+  document.getElementById('topbar-title').textContent = titles[id] || id;
+}
+
+// ── BUILD CLIP LIST ──
+function buildClipList(containerId, pendingOnly) {
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  const list = pendingOnly ? clips.filter(c => !approved.has(c.num)) : clips;
+  container.innerHTML = list.map(c => clipRowHTML(c)).join('');
+}
+
+function clipRowHTML(c) {
+  const isApproved = approved.has(c.num);
+  const platforms = c.platforms.map(p =>
+    `<div class="platform-pip" title="${platformName[p]}">${platformEmoji[p]}</div>`
+  ).join('');
+  return `
+  <div class="clip-row ${isApproved ? 'approved' : ''}" id="clip-row-${c.num}">
+    <div class="clip-num">${String(c.num).padStart(2,'0')}</div>
+    <div class="clip-info">
+      <div class="clip-title">${c.title}</div>
+      <div class="clip-meta">
+        <span>${c.time}</span>
+        <div class="clip-meta-dot"></div>
+        <span>${c.len}</span>
+        <div class="clip-meta-dot"></div>
+        <span>${c.len === '1 min' || c.len === '1–3 min' ? 'Long form' : 'Short form'}</span>
+      </div>
+    </div>
+    <div class="emotion-tag e-${c.emotion}">${c.emotion}</div>
+    <div class="clip-platforms">${platforms}</div>
+    <div class="clip-actions">
+      ${isApproved
+        ? `<button class="btn-approve approved-state">✓ Approved</button>`
+        : `<button class="btn-approve" onclick="approveClip(${c.num})">Approve</button>
+           <button class="btn-flag" onclick="flagClip(${c.num},'${c.title.replace(/'/g,"\\'")}')">⚑</button>`
+      }
+    </div>
+  </div>`;
+}
+
+// ── APPROVE ──
+function approveClip(num) {
+  approved.add(num);
+  pendingCount = Math.max(0, pendingCount - 1);
+  updateBadges();
+  // Update both lists
+  ['clip-list','clip-list-full'].forEach(id => {
+    const row = document.getElementById('clip-row-'+num);
+    if(row){
+      row.classList.add('approved');
+      row.querySelector('.clip-actions').innerHTML = `<button class="btn-approve approved-state">✓ Approved</button>`;
+    }
+  });
+  // Remove from dashboard pending list
+  if(document.getElementById('clip-list')) buildClipList('clip-list', true);
+  showToast('✅', `Clip #${String(num).padStart(2,'0')} approved`);
+  document.getElementById('dash-pending').textContent = pendingCount;
+}
+
+function approveAll() {
+  const pending = clips.filter(c => !approved.has(c.num));
+  pending.forEach(c => approved.add(c.num));
+  pendingCount = 0;
+  updateBadges();
+  ['clip-list','clip-list-full'].forEach(id => buildClipList(id, id === 'clip-list'));
+  document.getElementById('dash-pending').textContent = 0;
+  showToast('✅', `All ${pending.length} clips approved!`);
+}
+
+function updateBadges() {
+  document.getElementById('approval-badge').textContent = pendingCount;
+  document.getElementById('queue-count').textContent = pendingCount;
+  document.getElementById('topbar-count').textContent = `(${pendingCount})`;
+  if(document.getElementById('queue-count-2'))
+    document.getElementById('queue-count-2').textContent = clips.length;
+}
+
+// ── FLAG ──
+let flaggingClip = null;
+function flagClip(num, title) {
+  flaggingClip = num;
+  document.getElementById('flag-clip-name').textContent = `Clip #${String(num).padStart(2,'0')} — "${title.substring(0,60)}..."`;
+  document.getElementById('flag-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('flag-modal').classList.remove('open'); }
+function submitFlag() {
+  closeModal();
+  showToast('⚑', `Revision request sent for Clip #${String(flaggingClip).padStart(2,'0')}`);
+}
+
+// ── TOAST ──
+function showToast(icon, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── CONTENT GRID ──
+const gradients = ['thumb-gradient-1','thumb-gradient-2','thumb-gradient-3','thumb-gradient-4','thumb-gradient-5','thumb-gradient-6'];
+const contentTypes = ['Main Clip','Trailer','Main Clip','Graphic','Audio','Abstract','Main Clip','Trailer','Graphic'];
+function buildContentGrid() {
+  const g = document.getElementById('content-grid');
+  if(!g) return;
+  g.innerHTML = clips.slice(0,9).map((c,i) => `
+  <div class="content-card">
+    <div class="content-card-thumb ${gradients[i%6]}">
+      <div class="thumb-label">Clip ${String(c.num).padStart(2,'0')} · ${contentTypes[i]||'Clip'}</div>
+      <div class="thumb-duration">${c.len}</div>
+    </div>
+    <div class="content-card-body">
+      <div class="content-card-title">${c.title.substring(0,60)}${c.title.length>60?'...':''}</div>
+      <div class="content-card-meta">${c.platforms.length} platforms · ${c.time}</div>
+    </div>
+  </div>`).join('');
+}
+
+// ── SERMONS ──
+function buildSermonsList() {
+  const s = document.getElementById('sermons-list');
+  if(!s) return;
+  const sermons = [
+    {date:'Feb 23, 2026',title:'Love Life | Thinking Differently About Sex',pastor:'Pastor Filmore Bouldes',clips:12,approved:9,status:'s-review',statusLabel:'In Review'},
+    {date:'Feb 16, 2026',title:'Love Life | God\'s Design for Relationships',pastor:'Pastor Filmore Bouldes',clips:12,approved:12,status:'s-delivered',statusLabel:'Delivered'},
+    {date:'Feb 9, 2026',title:'Love Life | Why Love at All?',pastor:'Pastor Filmore Bouldes',clips:12,approved:12,status:'s-delivered',statusLabel:'Delivered'},
+    {date:'Feb 2, 2026',title:'Love Life | Series Introduction',pastor:'Pastor Filmore Bouldes',clips:12,approved:12,status:'s-delivered',statusLabel:'Delivered'},
+  ];
+  s.innerHTML = sermons.map(sr => `
+  <div class="sermon-card">
+    <div>
+      <div class="sermon-date">${sr.date}</div>
+      <div class="sermon-title">${sr.title}</div>
+      <div class="sermon-pastor">${sr.pastor}</div>
+      <div class="sermon-progress">
+        <div class="progress-label"><span>Clips approved</span><span>${sr.approved} / ${sr.clips}</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(sr.approved/sr.clips*100)}%"></div></div>
+      </div>
+    </div>
+    <div class="sermon-status">
+      <div class="status-pill ${sr.status}"><div class="status-dot"></div>${sr.statusLabel}</div>
+      <div class="sermon-clip-count">${sr.clips}</div>
+      <div class="sermon-clip-label">clips</div>
+    </div>
+  </div>`).join('');
+}
+
+// ── CALENDAR ──
+function buildCalendar() {
+  const g = document.getElementById('calendar-grid');
+  if(!g) return;
+  const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  let html = days.map(d => `<div class="cal-day-header">${d}</div>`).join('');
+  // Feb 2026 starts on Sunday
+  const contentDays = new Set([2,3,4,5,7,9,10,11,12,14,16,17,18,19,21,23,24,25,26,28]);
+  for(let i=1;i<=28;i++){
+    const isToday = i===28;
+    const hasContent = contentDays.has(i);
+    html += `<div class="cal-day ${isToday?'today':''} ${hasContent?'has-content':''}">${i}${hasContent?'<div class="cal-dot"></div>':''}</div>`;
+  }
+  g.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
